@@ -1,5 +1,6 @@
 package com.manoa.initiatepayout.service;
 
+import com.manoa.initiatepayout.avro.PayoutInitialRequestAvro;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
@@ -14,10 +15,10 @@ import java.util.UUID;
 @Service
 public class PayoutService {
 
-    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final KafkaTemplate<String, PayoutInitialRequestAvro> kafkaTemplate;
     private final String topic;
 
-    public PayoutService(KafkaTemplate<String, String> kafkaTemplate,
+    public PayoutService(KafkaTemplate<String, PayoutInitialRequestAvro> kafkaTemplate,
         @org.springframework.beans.factory.annotation.Value("${initiatepayout.topic}") String topic) {
         this.kafkaTemplate = kafkaTemplate;
         this.topic = topic;
@@ -25,16 +26,18 @@ public class PayoutService {
 
     public PayoutInitiateResponseDTO initiateExternalPayout(PayoutInitialRequestDTO payload) {
         String requestID = UUID.randomUUID().toString();
-        String value;
+        PayoutInitialRequestAvro event;
 
         try {
-            value = new ObjectMapper().writeValueAsString(payload);
-        } catch (JsonProcessingException e) {
+             event = PayoutInitialRequestAvro.newBuilder()
+                    .setAmount(Double.valueOf(payload.getAmount().toString()))
+                    .setCurrency(payload.getCurrency())
+                    .setPurpose(payload.getPurpose())
+                    .build();
+        } catch (RuntimeException e) {
             throw new RuntimeException("Failed to serialize payload", e);
         }
-
-        kafkaTemplate.send(topic, requestID, value);
-
+        kafkaTemplate.send(topic, requestID, event);
         return new PayoutInitiateResponseDTO(requestID, "PENDING", Instant.now().toString());
     }
 }

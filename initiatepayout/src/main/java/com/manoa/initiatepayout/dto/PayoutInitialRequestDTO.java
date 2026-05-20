@@ -3,104 +3,137 @@ package com.manoa.initiatepayout.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+import lombok.*;
 
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Schema(description = "Payout request payload")
-public record PayoutInitialRequestDTO(
+public class PayoutInitialRequestDTO {
+
+    @Valid
+    @Schema(description = "Beneficiary details")
+    private BeneficiaryDetails beneficiaryDetails;
+
+    @Schema(description = "Purpose of payout", example = "SALARY")
+    @NotBlank
+    private String purpose;
+
+    @Schema(description = "Amount to be paid", example = "150.75")
+    @NotNull
+    @Positive
+    private Number amount;
+
+    @Schema(description = "Currency code (ISO 4217)", example = "EUR")
+    @NotBlank
+    private String currency;
+
+    @Schema(description = "Transaction description", example = "Invoice payment")
+    @Size(max = 255)
+    private String transaction_description;
+
+    // ---------------- NESTED CLASSES ----------------
+
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    @Schema(description = "Beneficiary information")
+    public static class BeneficiaryDetails {
 
         @Valid
-        @Schema(description = "Beneficiary details")
-        BeneficiaryDetails beneficiaryDetails,
+        private Address address;
 
-        @Schema(description = "Purpose of payout", example = "SALARY")
+        @Valid
+        @Schema(description = "Destination details")
+        private DestinationDetails destinationDetails;
+
+        @Schema(example = "John Doe")
         @NotBlank
-        String purpose,
+        private String name;
 
-        @Schema(description = "Amount to be paid", example = "150.75")
-        @NotNull
-        @Positive
-        Number amount,
+        @Schema(example = "INDIVIDUAL")
+        @NotBlank
+        private String type;
+    }
+
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    @Schema(description = "Destination information")
+    public static class DestinationDetails {
+
+        @Schema(example = "bank")
+        @NotBlank
+        private String type;
+
+        @Schema(description = "bank")
+        private Bank bank;
+    }
+
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    @Schema(description = "Bank codes")
+    public static class Bank {
+
+        @Schema(description = "Bank codes")
+        private BankCodes bankCodes;
+
+        @Valid
+        @Schema(example = "1140668456987")
+        private String accountNumber;
+
+        @Valid
+        @Schema(example = "Bank of India")
+        private String bankName;
+
+        @Schema(example = "ES")
+        private String country;
 
         @Schema(description = "Currency code (ISO 4217)", example = "EUR")
         @NotBlank
-        String currency,
+        private String currency;
+    }
 
-        @Schema(description = "Transaction description", example = "Invoice payment")
-        @Size(max = 255)
-        String transaction_description
-        ) {
-
-    // ---------------- NESTED RECORDS ----------------
-
-    @Schema(description = "Beneficiary information")
-    public record BeneficiaryDetails(
-            @Valid
-            Address address,
-
-            @Valid
-            @Schema(description = "Destination details")
-            DestinationDetails DestinationDetails,
-
-            @Schema(example = "John Doe")
-            @NotBlank
-            String name,
-
-            @Schema(example = "INDIVIDUAL")
-            @NotBlank
-            String type
-    ) {}
-
-    @Schema(description = "Destination information")
-    public record DestinationDetails(
-
-            @Schema(example = "bank")
-            @NotBlank
-            String type,
-
-            @Schema(description = "bank")
-            Bank bank
-    ) {}
-
-    @Schema(description = "Bank codes")
-    public record Bank(
-            @Schema(description = "Bank codes")
-            BankCodes BankCodes,
-
-            @Valid
-            @Schema(example = "1140668456987")
-            String AccountNumber,
-
-            @Valid
-            @Schema(example = "Bank of India")
-            String bankName,
-
-            @Schema(example = "ES")
-            String country,
-
-            @Schema(description = "Currency code (ISO 4217)", example = "EUR")
-            @NotBlank
-            String currency
-    ) {}
-
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
     @Schema(description = "Address information")
-    public record Address(
+    public static class Address {
 
-            @Schema(example = "123 Main Street")
-            String line1,
+        @Schema(example = "123 Main Street")
+        private String line1;
 
-            @Schema(example = "Madrid")
-            String state,
+        @Schema(example = "Madrid")
+        private String state;
 
-            @Schema(example = "ES")
-            String country,
+        @Schema(example = "ES")
+        private String country;
 
-            @Schema(example = "28001")
-            String postal_code
-    ) {}
+        @Schema(example = "28001")
+        private String postal_code;
+    }
 
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
     @Schema(description = "Bank codes")
-    public record BankCodes(
+    public static class BankCodes {
 
-            @Schema(example = "ABCD1234")
-            String ifsc_code
-    ) {}
+        @Schema(example = "ABCD1234")
+        private String ifsc_code;
+    }
 }

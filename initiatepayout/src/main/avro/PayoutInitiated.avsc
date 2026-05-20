@@ -1,0 +1,92 @@
+{
+  "type": "record",
+  "name": "PayoutInitialRequestAvro",
+  "namespace": "com.manoa.initiatepayout.avro",
+  "fields": [
+    {
+      "name": "beneficiaryDetails",
+      "type": [
+        "null",
+        {
+          "type": "record",
+          "name": "BeneficiaryDetails",
+          "fields": [
+            {
+              "name": "address",
+              "type": [
+                "null",
+                {
+                  "type": "record",
+                  "name": "Address",
+                  "fields": [
+                    { "name": "line1", "type": ["null", "string"], "default": null },
+                    { "name": "state", "type": ["null", "string"], "default": null },
+                    { "name": "country", "type": ["null", "string"], "default": null },
+                    { "name": "postal_code", "type": ["null", "string"], "default": null }
+                  ]
+                }
+              ],
+              "default": null
+            },
+            {
+              "name": "DestinationDetails",
+              "type": [
+                "null",
+                {
+                  "type": "record",
+                  "name": "DestinationDetails",
+                  "fields": [
+                    { "name": "type", "type": ["null", "string"], "default": null },
+                    {
+                      "name": "bank",
+                      "type": [
+                        "null",
+                        {
+                          "type": "record",
+                          "name": "Bank",
+                          "fields": [
+                            {
+                              "name": "BankCodes",
+                              "type": [
+                                "null",
+                                {
+                                  "type": "record",
+                                  "name": "BankCodes",
+                                  "fields": [
+                                    { "name": "ifsc_code", "type": ["null", "string"], "default": null }
+                                  ]
+                                }
+                              ],
+                              "default": null
+                            },
+                            { "name": "AccountNumber", "type": ["null", "string"], "default": null },
+                            { "name": "bankName", "type": ["null", "string"], "default": null },
+                            { "name": "country", "type": ["null", "string"], "default": null },
+                            { "name": "currency", "type": "string" }
+                          ]
+                        }
+                      ],
+                      "default": null
+                    }
+                  ]
+                }
+              ],
+              "default": null
+            },
+            { "name": "name", "type": "string" },
+            { "name": "type", "type": "string" }
+          ]
+        }
+      ],
+      "default": null
+    },
+    { "name": "purpose", "type": "string" },
+    { "name": "amount", "type": "double" },
+    { "name": "currency", "type": "string" },
+    {
+      "name": "transaction_description",
+      "type": ["null", "string"],
+      "default": null
+    }
+  ]
+}
